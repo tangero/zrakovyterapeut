@@ -34,6 +34,12 @@ vidění) · `/vysetreni-a-terapie` · `/cviceni-a-domaci-pece` · `/pracoviste`
 `/slovnicek` · `/caste-dotazy` · `/kontakt` · `/clanky` + 4 články
 (okluzor, únava u PC, prevence myopie, první oční vyšetření)
 
+## Měření návštěvnosti
+
+Google Analytics 4 vkládá `src/static/mereni.js`, ID měření (`G-…`) je v konstantě
+`GA4_ID` v `src/build.mjs`. S prázdným ID se nic nevloží. Měří se jen na
+`zrakovyterapeut.cz`, reklamní funkce a signály Googlu jsou vypnuté.
+
 ## Produkce
 
 - Dočasná URL: https://zrakovyterapeut.zandl.workers.dev

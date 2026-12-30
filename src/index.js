@@ -41,13 +41,14 @@ export default {
     }
 
     // Bezpečnostní hlavičky (obsah je čistě statický, bez inline skriptů).
+    // Google domény jsou povolené jen pro měření návštěvnosti (src/static/mereni.js).
     const headers = new Headers(response.headers);
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     headers.set(
       "Content-Security-Policy",
-      "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'"
+      "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'"
     );
 
     return new Response(response.body, { status: response.status, headers });
