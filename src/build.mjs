@@ -20,7 +20,7 @@ const outDir = join(root, "public");
 const SITE = "https://zrakovyterapeut.cz";
 
 // ID měření Google Analytics 4 (G-…). Prázdné = na stránky se nevloží žádné měření.
-const GA4_ID = "";
+const GA4_ID = "G-M9MMQEX9Q6";
 if (GA4_ID && !/^G-[A-Z0-9]+$/.test(GA4_ID)) throw new Error(`Neplatné ID měření: ${GA4_ID}`);
 const analytics = GA4_ID ? `<script defer src="/mereni.js" data-ga4="${GA4_ID}"></script>` : "";
 
